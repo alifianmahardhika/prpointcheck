@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ground: #EEF1F6;
+    --surface: #FFFFFF;
+    --surface-2: #F5F7FA;
+    --ink: #1A2035;
+    --ink-2: #4A5568;
+    --border: #CDD5E0;
+    --red: #C41E3A;
+    --red-light: #FDF0F2;
+    --blue: #1E52A3;
+    --blue-light: #EEF3FB;
+    --green: #1A7A45;
+    --green-light: #EDF7F2;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', system-ui, sans-serif;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  /* Score numbers */
+  .score-num {
+    font-family: 'DM Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Shared card base */
+  .card {
+    @apply bg-surface rounded-xl border border-border shadow-card;
+  }
+
+  /* Radio / checkbox option card */
+  .option-card {
+    @apply card p-4 cursor-pointer transition-all duration-150 select-none;
+    @apply hover:shadow-card-hover hover:border-blue/40;
+  }
+
+  .option-card.selected {
+    @apply border-blue bg-blue-light shadow-none;
+  }
+
+  .option-card:focus-visible {
+    @apply outline-none ring-2 ring-blue ring-offset-2;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5
+           bg-blue text-white font-display font-semibold text-base
+           transition-all duration-150 cursor-pointer select-none;
+    @apply hover:bg-blue-dark active:scale-[0.98];
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-40 cursor-not-allowed active:scale-100;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3
+           text-ink-2 font-body font-medium text-sm border border-border bg-surface
+           transition-all duration-150 cursor-pointer select-none;
+    @apply hover:border-ink-2/40 hover:text-ink active:scale-[0.98];
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2;
+  }
+
+  /* Step section heading */
+  .step-title {
+    @apply font-display text-xl font-semibold text-ink leading-snug;
+  }
+
+  .step-subtitle {
+    @apply text-sm text-ink-2 mt-1 font-body;
+  }
+}
+
+@layer utilities {
+  /* Smooth step transitions */
+  .step-enter {
+    animation: fadeUp 0.25s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  @keyframes stampIn {
+    0%   { transform: scale(1.6) rotate(-8deg); opacity: 0; }
+    60%  { transform: scale(0.92) rotate(-3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .step-enter { animation: none; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
