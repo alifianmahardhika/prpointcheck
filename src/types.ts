@@ -100,4 +100,46 @@ export const INITIAL_ANSWERS: Answers = {
   bonusInvestmentMgmt: false,
 }
 
-export type AppScreen = 'landing' | 'wizard' | 'result'
+export type AppScreen = 'landing' | 'wizard' | 'result' | 'checklist'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Document checklist module
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type ResidenceStatus =
+  | 'work' // Engineer/Specialist, Skilled Labor, etc.
+  | 'hsp_designated' // HSP or Designated Activities
+  | 'spouse_jp_pr' // Spouse of Japanese national or PR
+  | 'ltr' // Long-Term Resident
+  | 'family_stay'
+
+export type LookbackTier = '80_1yr' | '70_3yr' | 'none'
+
+export type HealthInsuranceType = 'physical_card' | 'mynaportal' | 'kakunin_shou'
+
+export interface DependentInfo {
+  id: string
+  name: string
+  status: ResidenceStatus
+  hasIndependentIncome: boolean
+}
+
+export interface ChecklistInputs {
+  residenceStatus: ResidenceStatus | null
+  lookbackTier: LookbackTier | null
+  payrollDeducted: boolean
+  healthInsuranceType: HealthInsuranceType | null
+  insurerContinuity: boolean
+  isBusinessOwner: boolean
+  dependents: DependentInfo[]
+}
+
+export const INITIAL_CHECKLIST_INPUTS: ChecklistInputs = {
+  residenceStatus: null,
+  lookbackTier: null,
+  payrollDeducted: false,
+  healthInsuranceType: null,
+  insurerContinuity: true,
+  isBusinessOwner: false,
+  dependents: [],
+}
