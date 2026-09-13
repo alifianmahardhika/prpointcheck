@@ -6,6 +6,7 @@ interface ResultProps {
   answers: Answers
   scoreResult: ScoreResult
   onRestart: () => void
+  onViewChecklist: () => void
 }
 
 const BREAKDOWN_LABELS: Record<keyof ScoreBreakdown, string> = {
@@ -19,7 +20,7 @@ const BREAKDOWN_LABELS: Record<keyof ScoreBreakdown, string> = {
   bonuses: 'Bonus points',
 }
 
-export default function Result({ answers, scoreResult, onRestart }: ResultProps) {
+export default function Result({ answers, scoreResult, onRestart, onViewChecklist }: ResultProps) {
   const { total, breakdown, tier, blockReason, pointsToNextThreshold, nextThresholdLabel } = scoreResult
   const track = answers.track!
   const trackInfo = TRACK_INFO[track]
@@ -223,8 +224,19 @@ export default function Result({ answers, scoreResult, onRestart }: ResultProps)
           </a>
         </div>
 
+        {/* Document checklist CTA */}
+        <div className="mt-8 rounded-xl bg-blue-light border border-blue/20 p-4">
+          <div className="font-display font-semibold text-ink text-sm">What do I actually need to submit?</div>
+          <p className="text-sm text-ink-2 font-body mt-1 leading-relaxed">
+            Get a personalized document checklist based on your route, residence status, and any dependents applying with you.
+          </p>
+          <button onClick={onViewChecklist} className="btn-primary w-full py-3.5 mt-3">
+            Build my document checklist
+          </button>
+        </div>
+
         {/* Actions */}
-        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+        <div className="mt-4 flex flex-col sm:flex-row gap-3">
           <button onClick={onRestart} className="btn-primary flex-1 py-4">
             Check again
           </button>
